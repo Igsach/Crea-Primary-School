@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Crea Primary School</title>
+  <meta name="description" content="Contact Crea Primary School for admissions, campus visits, transport enquiries, and parent support." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact Us</span></div>
+        <h1>Contact Crea Primary School</h1>
+        <p>We are always happy to answer your questions, schedule a campus tour, or connect you with our admissions desk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split" style="align-items:start;">
+        <div style="display:grid; gap:20px;">
+          <div class="card">
+            <span class="eyebrow">Campus Address</span>
+            <h3>Crea Primary School</h3>
+            <p style="margin-bottom:12px;">Plot 14, Knowledge Park Road, Greenwood Enclave, Pune, Maharashtra 411045</p>
+            <p style="margin-bottom:6px;"><strong>📞 Phone:</strong> <a href="tel:+919820451234" style="color:var(--primary);">+91 98204 51234</a></p>
+            <p style="margin-bottom:6px;"><strong>✉️ Email:</strong> <a href="mailto:admissions@creaprimary.edu.in" style="color:var(--primary);">admissions@creaprimary.edu.in</a></p>
+            <p><strong>🕒 Office Hours:</strong> Mon – Sat, 8:00 AM – 3:30 PM</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+              <button type="button" class="btn btn-yellow btn-sm" data-open-visit>Book Campus Visit</button>
+              <a class="btn btn-outline btn-sm" href="https://wa.me/919820451234?text=Hello%20Crea%20Primary%20School" target="_blank" rel="noopener">WhatsApp Us</a>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <iframe
+              title="Crea Primary School Location Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=73.75%2C18.52%2C73.82%2C18.58&amp;layer=mapnik"
+              style="width:100%; height:260px; border:0; display:block;"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <span class="eyebrow green">Write to Us</span>
+          <h2 style="margin-bottom:8px;">Send Us a Message</h2>
+          <p style="color:var(--text-muted); margin-bottom:20px;">All fields marked with * are required.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cName">Your Name *</label>
+                <input class="form-control" id="cName" required placeholder="Full name" />
+                <span class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="cPhone">Phone Number *</label>
+                <input class="form-control" id="cPhone" type="tel" required placeholder="10-digit mobile" />
+                <span class="error-msg">Enter a valid 10-digit mobile number.</span>
+              </div>
+              <div class="form-group full">
+                <label for="cEmail">Email Address *</label>
+                <input class="form-control" id="cEmail" type="email" required placeholder="you@example.com" />
+                <span class="error-msg">Enter a valid email address.</span>
+              </div>
+              <div class="form-group full">
+                <label for="cSubject">Subject *</label>
+                <select class="form-control" id="cSubject" required>
+                  <option value="">Choose a topic</option>
+                  <option>Admissions Enquiry</option>
+                  <option>Campus Visit Request</option>
+                  <option>Fee Structure & Transport</option>
+                  <option>General Feedback</option>
+                  <option>Careers at Crea</option>
+                </select>
+                <span class="error-msg">Please select a subject.</span>
+              </div>
+              <div class="form-group full">
+                <label for="cMessage">Message *</label>
+                <textarea class="form-control" id="cMessage" rows="4" required placeholder="How can we help your family?"></textarea>
+                <span class="error-msg">Please write your message.</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:18px;">Send Message</button>
+            <div class="form-status" id="contactStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.bindValidatedForm("contactForm", "contactStatus", (form) => {
+        const name = form.querySelector("#cName").value.trim();
+        return `Thank you, ${name}! Your message has been sent to the Crea Primary School office. We will respond within one working day.`;
+      });
+    });
+  </script>
+</body>
+</html>

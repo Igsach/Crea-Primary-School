@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes & Programs | Crea Primary School</title>
+  <meta name="description" content="Explore Nursery, Junior KG, Senior KG, and Standard 1 to 5 programs at Crea Primary School." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Classes & Programs</span></div>
+        <h1>Classes & Academic Programs</h1>
+        <p>Detailed learning objectives, curriculum overview, classroom activities, age eligibility, teaching methodology, and outcomes for Nursery through Standard 5.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="programFilterBar">
+          <button class="filter-btn active" data-filter="all">All Classes (8)</button>
+          <button class="filter-btn" data-filter="pre-primary">Pre-Primary (Nursery – Sr. KG)</button>
+          <button class="filter-btn" data-filter="primary">Primary (Standard 1 – Standard 5)</button>
+        </div>
+
+        <div id="programsContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("programsContainer");
+      const buttons = document.querySelectorAll("#programFilterBar .filter-btn");
+
+      function renderPrograms(filter) {
+        const list = window.CREA_DATA.programs.filter(p => filter === "all" || p.stage === filter);
+        container.innerHTML = list.map(p => `
+          <article class="program-detail-card" id="${p.id}">
+            <div class="program-detail-header">
+              <div>
+                <span class="eyebrow ${p.stage === 'pre-primary' ? 'yellow' : ''}">${p.stage === 'pre-primary' ? 'Pre-Primary Wing' : 'Primary Wing'}</span>
+                <h2 style="font-size:1.7rem;">${p.name}</h2>
+                <p style="color:var(--text-muted);">${p.subtitle}</p>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+                <span class="age-chip">🎂 Age Eligibility: ${p.age}</span>
+                <a href="admissions.html#enquiry-form" class="btn btn-primary btn-sm">Enquire for ${p.name}</a>
+              </div>
+            </div>
+
+            <div class="program-meta-grid">
+              <div class="program-meta-box">
+                <h4>🎯 Learning Objectives</h4>
+                <ul>${p.objectives.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="program-meta-box">
+                <h4>📚 Curriculum Overview</h4>
+                <ul>${p.curriculum.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="program-meta-box">
+                <h4>🎨 Classroom Activities</h4>
+                <ul>${p.activities.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:20px; gap:20px;">
+              <div class="program-meta-box" style="background:#EEF6FC;">
+                <h4>👩‍🏫 Teaching Methodology</h4>
+                <p style="font-size:0.93rem; color:var(--text);">${p.methodology}</p>
+              </div>
+              <div class="program-meta-box" style="background:#EFF9F3;">
+                <h4 style="color:var(--green-dark);">🌟 Key Learning Outcomes</h4>
+                <ul>${p.outcomes.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderPrograms(btn.dataset.filter);
+        });
+      });
+
+      renderPrograms("all");
+    });
+  </script>
+</body>
+</html>

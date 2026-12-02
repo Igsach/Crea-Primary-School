@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parent Testimonials | Crea Primary School</title>
+  <meta name="description" content="Read parent reviews and submit feedback for Crea Primary School." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Parent Testimonials</span></div>
+        <h1>Parent Testimonials & Feedback</h1>
+        <p>Hear directly from families who experience Crea Primary School every day, or share your own feedback with our community.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" id="testimonialsList"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container" style="max-width:780px;">
+        <div class="form-card">
+          <span class="eyebrow green">Parent Feedback Corner</span>
+          <h2 style="margin-bottom:8px;">Share Your Experience with Crea</h2>
+          <p style="color:var(--text-muted); margin-bottom:22px;">Your feedback helps us keep raising the bar for every child.</p>
+          <form id="feedbackForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fbName">Parent's Name *</label>
+                <input class="form-control" id="fbName" required placeholder="e.g., Mrs. Kavita Kulkarni" />
+                <span class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="fbChild">Child's Name & Class *</label>
+                <input class="form-control" id="fbChild" required placeholder="e.g., Parent of Vivaan (Std 2)" />
+                <span class="error-msg">Please enter child's class info.</span>
+              </div>
+              <div class="form-group full">
+                <label for="fbMessage">Your Feedback *</label>
+                <textarea class="form-control" id="fbMessage" rows="4" required placeholder="Share what you love about Crea Primary School..."></textarea>
+                <span class="error-msg">Please write a short feedback message.</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;">Post Parent Feedback</button>
+            <div class="form-status" id="fbStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("testimonialsList");
+      const items = [...window.CREA_DATA.testimonials];
+
+      function render() {
+        container.innerHTML = items.map(t => `
+          <div class="card quote-card">
+            <div>
+              <div class="stars">${"★".repeat(t.rating || 5)}</div>
+              <p class="quote-text">"${t.text}"</p>
+            </div>
+            <div class="quote-author">
+              <div class="avatar-circle">${t.name.charAt(0)}</div>
+              <div>
+                <strong style="display:block;">${t.name}</strong>
+                <span style="font-size:0.85rem; color:var(--text-muted);">${t.child}</span>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const form = document.getElementById("feedbackForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("fbName");
+        const childEl = document.getElementById("fbChild");
+        const msgEl = document.getElementById("fbMessage");
+        let valid = true;
+        [nameEl, childEl, msgEl].forEach(el => {
+          const ok = el.value.trim().length > 0;
+          el.closest(".form-group").classList.toggle("has-error", !ok);
+          if (!ok) valid = false;
+        });
+        if (!valid) return;
+
+        items.unshift({
+          name: nameEl.value.trim(),
+          child: childEl.value.trim(),
+          rating: 5,
+          text: msgEl.value.trim()
+        });
+        render();
+        form.reset();
+        const st = document.getElementById("fbStatus");
+        st.textContent = "Thank you for sharing your heartwarming feedback! It has been added above.";
+        st.className = "form-status success";
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

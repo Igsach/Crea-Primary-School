@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Crea Primary School</title>
+  <meta name="description" content="Explore photos of classrooms, library, playground, creative activities, and events at Crea Primary School." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Gallery</span></div>
+        <h1>Campus & Student Life Gallery</h1>
+        <p>Glimpses of joyful classrooms, creative workshops, outdoor sports, and memorable celebrations. Click any photo to view full screen.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="galleryFilters">
+          <button class="filter-btn active" data-cat="all">All Photos</button>
+          <button class="filter-btn" data-cat="classrooms">Classrooms</button>
+          <button class="filter-btn" data-cat="activities">Activities</button>
+          <button class="filter-btn" data-cat="campus">Campus</button>
+          <button class="filter-btn" data-cat="sports">Sports</button>
+          <button class="filter-btn" data-cat="events">Events</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lbClose" aria-label="Close lightbox">✕</button>
+      <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Previous image">‹</button>
+      <div class="lightbox-content">
+        <img id="lbImg" src="" alt="" />
+        <p class="lightbox-caption" id="lbCaption"></p>
+      </div>
+      <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Next image">›</button>
+    </div>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("galleryGrid");
+      const btns = document.querySelectorAll("#galleryFilters .filter-btn");
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCaption");
+      let currentList = window.CREA_DATA.gallery;
+      let currentIndex = 0;
+
+      function render(cat) {
+        currentList = window.CREA_DATA.gallery.filter(g => cat === "all" || g.category === cat);
+        grid.innerHTML = currentList.map((g, idx) => `
+          <div class="gallery-item" data-index="${idx}" tabindex="0" role="button" aria-label="View ${g.title}">
+            <img src="${g.img}" alt="${g.title}" loading="lazy" />
+            <div class="gallery-caption">
+              <span>${g.category}</span>
+              <h4>${g.title}</h4>
+            </div>
+          </div>
+        `).join("");
+
+        grid.querySelectorAll(".gallery-item").forEach(el => {
+          el.addEventListener("click", () => openLightbox(Number(el.dataset.index)));
+        });
+      }
+
+      function openLightbox(idx) {
+        currentIndex = idx;
+        updateLightbox();
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      }
+
+      function updateLightbox() {
+        const item = currentList[currentIndex];
+        lbImg.src = item.img;
+        lbImg.alt = item.title;
+        lbCap.textContent = item.title;
+      }
+
+      function closeLightbox() {
+        lb.classList.remove("open");
+        lb.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+        updateLightbox();
+      });
+      document.getElementById("lbNext").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % currentList.length;
+        updateLightbox();
+      });
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+        if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+      });
+
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      }));
+
+      render("all");
+    });
+  </script>
+</body>
+</html>

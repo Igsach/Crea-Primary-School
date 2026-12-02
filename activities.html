@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activities & Events | Crea Primary School</title>
+  <meta name="description" content="Explore sports, clubs, arts, and upcoming school events at Crea Primary School." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Activities & Events</span></div>
+        <h1>Co-Curricular Activities & School Events</h1>
+        <p>Nurturing well-rounded, confident children through sports, performing arts, creative clubs, and joyful campus celebrations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow green">Hobby Clubs & Sports</span>
+          <h2>Discovering Talents Beyond the Classroom</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="card-icon">🎨</div><h3>Visual Arts & Craft</h3><p>Watercolors, origami, pottery, and seasonal art showcases.</p></div>
+          <div class="card"><div class="card-icon yellow">🎵</div><h3>Music & Dance</h3><p>Vocal choir, rhythm instruments, folk and contemporary dance.</p></div>
+          <div class="card"><div class="card-icon green">⚽</div><h3>Sports & Yoga</h3><p>Athletics, football, skating, chess, and morning mindfulness yoga.</p></div>
+          <div class="card"><div class="card-icon sky">🌱</div><h3>Eco & STEAM Club</h3><p>Organic gardening, recycling drives, robotics basics, and science fairs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow yellow">School Calendar</span>
+          <h2>Upcoming Events & Celebrations</h2>
+        </div>
+        <div class="filter-bar" id="eventFilters">
+          <button class="filter-btn active" data-cat="All">All Events</button>
+          <button class="filter-btn" data-cat="Academic">Academic</button>
+          <button class="filter-btn" data-cat="Sports">Sports</button>
+          <button class="filter-btn" data-cat="Cultural">Cultural</button>
+          <button class="filter-btn" data-cat="Community">Community</button>
+          <button class="filter-btn" data-cat="Admissions">Admissions</button>
+        </div>
+        <div class="grid-3" id="eventsList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const list = document.getElementById("eventsList");
+      const btns = document.querySelectorAll("#eventFilters .filter-btn");
+      function render(cat) {
+        const items = window.CREA_DATA.events.filter(e => cat === "All" || e.category === cat);
+        list.innerHTML = items.map(e => `
+          <div class="card">
+            <span class="eyebrow yellow" style="font-size:0.74rem;">📅 ${e.date} • ${e.category}</span>
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+          </div>
+        `).join("");
+      }
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      }));
+      render("All");
+    });
+  </script>
+</body>
+</html>

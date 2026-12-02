@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilities | Crea Primary School</title>
+  <meta name="description" content="Explore smart classrooms, library, computer lab, playground, safe GPS transport, CCTV, RO water, and hygienic washrooms at Crea Primary School." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Facilities</span></div>
+        <h1>Campus Facilities & Safety</h1>
+        <p>Every corner of Crea Primary School is built for child safety, hygiene, joyful exploration, and modern learning.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" id="facilitiesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>See Our Campus & Safety Measures Firsthand</h2>
+            <p>Book a guided parent tour to inspect classrooms, washrooms, water stations, and bus safety protocols.</p>
+          </div>
+          <button type="button" class="btn btn-yellow" data-open-visit>Schedule Campus Visit</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("facilitiesGrid");
+      grid.innerHTML = window.CREA_DATA.facilities.map(f => `
+        <div class="card card-media">
+          <div class="card-media-img"><img src="${f.img}" alt="${f.title}" loading="lazy" /></div>
+          <div class="card-media-body">
+            <span class="eyebrow green" style="width:fit-content; font-size:0.72rem;">${f.tag}</span>
+            <h3>${f.title}</h3>
+            <p>${f.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>
