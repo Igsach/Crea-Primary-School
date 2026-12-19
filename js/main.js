@@ -31,8 +31,10 @@
       <div class="top-bar">
         <div class="container top-bar-inner">
           <div class="top-bar-left">
-            <span class="admission-pill">ADMISSIONS OPEN ${s.session}</span>
-            <span>Nursery to Standard 5 • Safe, Joyful & Future-Ready Learning</span>
+            <marquee class="admission-marquee" direction="left" scrollamount="4" aria-label="Admissions open ${s.session}. Nursery to Standard 5. Safe, joyful and future-ready learning.">
+              <span class="admission-pill">ADMISSIONS OPEN ${s.session}</span>
+              <span>Nursery to Standard 5 • Safe, Joyful & Future-Ready Learning</span>
+            </marquee>
           </div>
           <div class="top-bar-right">
             <a href="tel:${s.phone.replace(/\s+/g, '')}">📞 ${s.phone}</a>
@@ -195,7 +197,7 @@
                 <span>📍 ${s.address}</span>
                 <a href="tel:${s.phone.replace(/\s+/g, '')}">📞 ${s.phone}</a>
                 <a href="mailto:${s.email}">✉️ ${s.email}</a>
-                <span>🕒 ${s.hours}</span>
+                <span class="school-hours">🕒 ${s.hours}</span>
               </div>
             </div>
           </div>
@@ -269,6 +271,23 @@
 
   // 3. Global Interactions
   function initInteractions() {
+    const admissionMarquee = document.querySelector(".admission-marquee");
+    if (admissionMarquee) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const pauseMarquee = () => admissionMarquee.stop();
+      const resumeMarquee = () => {
+        if (!reducedMotion.matches) admissionMarquee.start();
+      };
+
+      if (reducedMotion.matches) pauseMarquee();
+      admissionMarquee.addEventListener("mouseenter", pauseMarquee);
+      admissionMarquee.addEventListener("mouseleave", resumeMarquee);
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) pauseMarquee();
+        else resumeMarquee();
+      });
+    }
+
     // Sticky header shadow
     const header = document.getElementById("siteHeader");
     window.addEventListener("scroll", () => {
