@@ -1380,3 +1380,36 @@ tr:nth-child(even) td {
   .whatsapp-float span { display: none; }
   .whatsapp-float { padding: 14px; border-radius: 50%; }
 }
+
+
+/* Inline & UI SVG Icons */
+.icon { width: 22px; height: 22px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.icon-sm { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.icon-xs { width: 13px; height: 13px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.icon-inline { display: inline-flex; align-items: center; gap: 6px; }
+.contact-line { display: flex; align-items: flex-start; gap: 8px; }
+.contact-line .icon-sm { margin-top: 3px; flex-shrink: 0; }
+.top-bar-marquee { display: none; overflow: hidden; width: 100%; white-space: nowrap; }
+.top-bar-marquee-track { display: inline-flex; align-items: center; width: max-content; animation: crea-marquee 26s linear infinite; }
+.top-bar-marquee:hover .top-bar-marquee-track,
+.top-bar-marquee:focus-within .top-bar-marquee-track,
+.top-bar-marquee:active .top-bar-marquee-track { animation-play-state: paused; }
+.top-bar-marquee-group { display: inline-flex; align-items: center; gap: 18px; padding-right: 26px; }
+.top-bar-marquee-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; }
+.top-bar-marquee-sep { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.5; flex-shrink: 0; }
+@keyframes crea-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+@media (max-width: 720px) {
+  .container { padding: 0 16px; }
+  .section { padding: 48px 0; }
+  .top-bar { padding: 6px 0; }
+  .top-bar-inner { display: none; }
+  .top-bar-marquee { display: block; }
+  .nav-inner { height: 64px; gap: 10px; }
+  .brand-mark, .brand-logo { width: 38px; height: 38px; }
+  .brand-name { font-size: 1.02rem; }
+  .brand-sub, .brand-tagline { font-size: 0.62rem; }
+  .toolbar .form-control, .search-input { min-width: 0 !important; max-width: 100% !important; width: 100%; }
+  .btn { white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .top-bar-marquee { overflow-x: auto; } .top-bar-marquee-track { animation: none; } }

@@ -35,8 +35,32 @@
             <span>Nursery to Standard 5 • Safe, Joyful & Future-Ready Learning</span>
           </div>
           <div class="top-bar-right">
-            <a href="tel:${s.phone.replace(/\s+/g, '')}">📞 ${s.phone}</a>
-            <a href="mailto:${s.email}">✉️ ${s.email}</a>
+            <a href="tel:${s.phone.replace(/\s+/g, '')}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ${s.phone}</a>
+            <a href="mailto:${s.email}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ${s.email}</a>
+          </div>
+        </div>
+        <div class="top-bar-marquee" aria-label="Admissions notice and contact details">
+          <div class="top-bar-marquee-track">
+            <span class="top-bar-marquee-group">
+              <span class="top-bar-marquee-item"><span class="admission-pill">ADMISSIONS OPEN ${s.session}</span></span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <span class="top-bar-marquee-item">Nursery to Standard 5 • Safe, Joyful & Future-Ready Learning</span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="tel:${s.phone.replace(/\s+/g, '')}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ${s.phone}</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="mailto:${s.email}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ${s.email}</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+            </span>
+            <span class="top-bar-marquee-group" aria-hidden="true">
+              <span class="top-bar-marquee-item"><span class="admission-pill">ADMISSIONS OPEN ${s.session}</span></span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <span class="top-bar-marquee-item">Nursery to Standard 5 • Safe, Joyful & Future-Ready Learning</span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="tel:${s.phone.replace(/\s+/g, '')}" tabindex="-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ${s.phone}</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="mailto:${s.email}" tabindex="-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ${s.email}</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+            </span>
           </div>
         </div>
       </div>
@@ -57,7 +81,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link ${isGroupActive(['about.html','vision-mission.html','principal.html','teachers.html'])}" href="about.html">About ▾</a>
+              <a class="nav-link ${isGroupActive(['about.html','vision-mission.html','principal.html','teachers.html'])}" href="about.html">About <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${isActive('about.html')}" href="about.html">About Our School</a>
                 <a class="dropdown-link ${isActive('vision-mission.html')}" href="vision-mission.html">Vision & Mission</a>
@@ -67,7 +91,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link ${isGroupActive(['academics.html','programs.html'])}" href="academics.html">Academics ▾</a>
+              <a class="nav-link ${isGroupActive(['academics.html','programs.html'])}" href="academics.html">Academics <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${isActive('academics.html')}" href="academics.html">Academic Framework</a>
                 <a class="dropdown-link ${isActive('programs.html')}" href="programs.html">Classes & Programs (Nursery–Std 5)</a>
@@ -75,7 +99,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link ${isGroupActive(['facilities.html','activities.html','gallery.html'])}" href="facilities.html">Campus Life ▾</a>
+              <a class="nav-link ${isGroupActive(['facilities.html','activities.html','gallery.html'])}" href="facilities.html">Campus Life <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${isActive('facilities.html')}" href="facilities.html">Facilities & Safety</a>
                 <a class="dropdown-link ${isActive('activities.html')}" href="activities.html">Activities & Events</a>
@@ -84,7 +108,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link ${isGroupActive(['testimonials.html','news.html'])}" href="news.html">Community ▾</a>
+              <a class="nav-link ${isGroupActive(['testimonials.html','news.html'])}" href="news.html">Community <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${isActive('testimonials.html')}" href="testimonials.html">Parent Testimonials</a>
                 <a class="dropdown-link ${isActive('news.html')}" href="news.html">News & Announcements</a>
@@ -103,7 +127,7 @@
           <div class="nav-actions">
             <button type="button" class="btn btn-outline btn-sm" data-open-visit>Book Visit</button>
             <a href="admissions.html#enquiry-form" class="btn btn-primary btn-sm">Apply Now</a>
-            <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">☰</button>
+            <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
           </div>
         </div>
       </header>
@@ -112,7 +136,7 @@
         <div class="mobile-drawer-panel">
           <div class="mobile-drawer-header">
             <strong>Crea Primary School</strong>
-            <button type="button" class="modal-close" style="position:static" id="mobileMenuClose" aria-label="Close menu">✕</button>
+            <button type="button" class="modal-close" style="position:static" id="mobileMenuClose" aria-label="Close menu"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           </div>
           <a class="mobile-nav-link ${isActive('index.html')}" href="index.html">Home</a>
           <div class="mobile-nav-title">About Us</div>
@@ -192,10 +216,10 @@
               <div class="footer-links">
                 <a href="admissions.html">Admissions ${s.session}</a>
                 <a href="contact.html">Contact Us</a>
-                <span>📍 ${s.address}</span>
-                <a href="tel:${s.phone.replace(/\s+/g, '')}">📞 ${s.phone}</a>
-                <a href="mailto:${s.email}">✉️ ${s.email}</a>
-                <span>🕒 ${s.hours}</span>
+                <span><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ${s.address}</span>
+                <a href="tel:${s.phone.replace(/\s+/g, '')}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ${s.phone}</a>
+                <a href="mailto:${s.email}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ${s.email}</a>
+                <span><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${s.hours}</span>
               </div>
             </div>
           </div>
@@ -214,7 +238,7 @@
 
       <div class="modal-backdrop" id="visitModal" aria-hidden="true">
         <div class="modal-box" role="dialog" aria-labelledby="visitModalTitle">
-          <button type="button" class="modal-close" id="closeVisitModal" aria-label="Close modal">✕</button>
+          <button type="button" class="modal-close" id="closeVisitModal" aria-label="Close modal"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           <span class="eyebrow yellow">Personalized Guided Tour</span>
           <h3 id="visitModalTitle" style="font-size:1.55rem; margin-bottom:8px;">Schedule a Campus Visit</h3>
           <p style="color:var(--text-muted); margin-bottom:20px;">Explore our classrooms, library, play zones, and meet our admissions counselor in person.</p>

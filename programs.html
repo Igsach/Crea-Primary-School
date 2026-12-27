@@ -54,33 +54,33 @@
                 <p style="color:var(--text-muted);">${p.subtitle}</p>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
-                <span class="age-chip">🎂 Age Eligibility: ${p.age}</span>
+                <span class="age-chip"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg> Age Eligibility: ${p.age}</span>
                 <a href="admissions.html#enquiry-form" class="btn btn-primary btn-sm">Enquire for ${p.name}</a>
               </div>
             </div>
 
             <div class="program-meta-grid">
               <div class="program-meta-box">
-                <h4>🎯 Learning Objectives</h4>
+                <h4><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Learning Objectives</h4>
                 <ul>${p.objectives.map(x => `<li>${x}</li>`).join("")}</ul>
               </div>
               <div class="program-meta-box">
-                <h4>📚 Curriculum Overview</h4>
+                <h4><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Curriculum Overview</h4>
                 <ul>${p.curriculum.map(x => `<li>${x}</li>`).join("")}</ul>
               </div>
               <div class="program-meta-box">
-                <h4>🎨 Classroom Activities</h4>
+                <h4><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Classroom Activities</h4>
                 <ul>${p.activities.map(x => `<li>${x}</li>`).join("")}</ul>
               </div>
             </div>
 
             <div class="grid-2" style="margin-top:20px; gap:20px;">
               <div class="program-meta-box" style="background:#EEF6FC;">
-                <h4>👩‍🏫 Teaching Methodology</h4>
+                <h4><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Teaching Methodology</h4>
                 <p style="font-size:0.93rem; color:var(--text);">${p.methodology}</p>
               </div>
               <div class="program-meta-box" style="background:#EFF9F3;">
-                <h4 style="color:var(--green-dark);">🌟 Key Learning Outcomes</h4>
+                <h4 style="color:var(--green-dark);"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Key Learning Outcomes</h4>
                 <ul>${p.outcomes.map(x => `<li>${x}</li>`).join("")}</ul>
               </div>
             </div>

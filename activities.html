@@ -27,10 +27,10 @@
           <h2>Discovering Talents Beyond the Classroom</h2>
         </div>
         <div class="grid-4">
-          <div class="card"><div class="card-icon">🎨</div><h3>Visual Arts & Craft</h3><p>Watercolors, origami, pottery, and seasonal art showcases.</p></div>
-          <div class="card"><div class="card-icon yellow">🎵</div><h3>Music & Dance</h3><p>Vocal choir, rhythm instruments, folk and contemporary dance.</p></div>
-          <div class="card"><div class="card-icon green">⚽</div><h3>Sports & Yoga</h3><p>Athletics, football, skating, chess, and morning mindfulness yoga.</p></div>
-          <div class="card"><div class="card-icon sky">🌱</div><h3>Eco & STEAM Club</h3><p>Organic gardening, recycling drives, robotics basics, and science fairs.</p></div>
+          <div class="card"><div class="card-icon"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div><h3>Visual Arts & Craft</h3><p>Watercolors, origami, pottery, and seasonal art showcases.</p></div>
+          <div class="card"><div class="card-icon yellow"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Music & Dance</h3><p>Vocal choir, rhythm instruments, folk and contemporary dance.</p></div>
+          <div class="card"><div class="card-icon green"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h3>Sports & Yoga</h3><p>Athletics, football, skating, chess, and morning mindfulness yoga.</p></div>
+          <div class="card"><div class="card-icon sky"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></div><h3>Eco & STEAM Club</h3><p>Organic gardening, recycling drives, robotics basics, and science fairs.</p></div>
         </div>
       </div>
     </section>
@@ -67,7 +67,7 @@
         const items = window.CREA_DATA.events.filter(e => cat === "All" || e.category === cat);
         list.innerHTML = items.map(e => `
           <div class="card">
-            <span class="eyebrow yellow" style="font-size:0.74rem;">📅 ${e.date} • ${e.category}</span>
+            <span class="eyebrow yellow" style="font-size:0.74rem;"><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> ${e.date} • ${e.category}</span>
             <h3>${e.title}</h3>
             <p>${e.desc}</p>
           </div>
